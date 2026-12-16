@@ -10,6 +10,7 @@ voice clones, mix background music and process many lines at once, all from a br
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](requirements.txt)
 [![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?style=flat-square&logo=fastapi&logoColor=white)](engine/server.py)
 [![Pocket TTS](https://img.shields.io/badge/TTS-Pocket%20TTS-574AE2?style=flat-square)](engine/tts_engine.py)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 [![Checks](https://github.com/usmanmahfooz/VoiceForge/actions/workflows/python-checks.yml/badge.svg)](https://github.com/usmanmahfooz/VoiceForge/actions/workflows/python-checks.yml)
 
 [Features](#features) · [Quick start](#quick-start-on-windows) · [Manual setup](#manual-setup) · [API](#api-overview) · [Structure](#project-structure) · [Privacy](#privacy-and-security) · [Deployment](#deployment)
@@ -130,8 +131,8 @@ an issue.
 
 ## License
 
-No license has been added yet. Until the project owner adds one, the repository does not grant permission to
-redistribute or reuse the source.
+VoiceForge is released under the [MIT License](LICENSE). Pocket TTS, voice models and other dependencies keep
+their own licenses; review them before redistribution or commercial use.
 
 <div align="center">
 <sub>Built by <a href="https://github.com/usmanmahfooz">Usman Ghani</a>. If VoiceForge is useful to you, star the repository.</sub>
