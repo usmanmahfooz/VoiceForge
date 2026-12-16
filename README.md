@@ -1,48 +1,60 @@
+<div align="center">
+
+<img src="docs/banner.png" alt="VoiceForge: local-first AI text-to-speech studio with voice library, voice cloning and batch audio" width="100%">
+
 # VoiceForge: AI Text-to-Speech Studio
 
-<div align="center">
-  <img src="static/assets/logo.svg" alt="VoiceForge audio waveform logo" width="112">
-  <h2>Local-first speech synthesis powered by Pocket TTS</h2>
-  <p>Generate speech from text, manage voices, create authorized voice clones, mix background music, and process multiple text lines through a browser-based interface.</p>
+**Local-first speech synthesis powered by Pocket TTS. Generate speech from text, manage voices, create authorized
+voice clones, mix background music and process many lines at once, all from a browser interface.**
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](requirements.txt)
+[![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?style=flat-square&logo=fastapi&logoColor=white)](engine/server.py)
+[![Pocket TTS](https://img.shields.io/badge/TTS-Pocket%20TTS-574AE2?style=flat-square)](engine/tts_engine.py)
+[![Checks](https://github.com/usmanmahfooz/VoiceForge/actions/workflows/python-checks.yml/badge.svg)](https://github.com/usmanmahfooz/VoiceForge/actions/workflows/python-checks.yml)
+
+[Features](#features) · [Quick start](#quick-start-on-windows) · [Manual setup](#manual-setup) · [API](#api-overview) · [Structure](#project-structure) · [Privacy](#privacy-and-security) · [Deployment](#deployment)
+
 </div>
 
-<p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
-  <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi">
-  <img alt="Engine" src="https://img.shields.io/badge/TTS-Pocket%20TTS-574AE2">
-  <img alt="Interface" src="https://img.shields.io/badge/UI-Web%20App-008080">
-</p>
+---
 
-VoiceForge is a desktop-oriented AI text-to-speech application. A local FastAPI backend serves a web interface for generating audio and managing voices. It is intended for local use and can be adapted for hosting after adding authentication, abuse controls, and persistent storage.
+## Overview
+
+VoiceForge is a desktop-oriented AI text-to-speech application. A local FastAPI backend serves a web interface for
+generating audio and managing voices. It is built for local use and can be adapted for hosting after adding
+authentication, abuse controls and persistent storage.
 
 ## Features
 
-- **Text-to-speech studio:** Generate audio from text using the configured Pocket TTS engine.
-- **Voice library:** Browse built-in voices and search the voice list.
-- **Voice cloning workflow:** Create a voice profile from reference audio when the installed model supports cloning and required access is available.
-- **Batch generation:** Submit multiple text entries and download generated audio as a ZIP archive.
-- **Audio options:** Configure supported speed, pitch, reverb, output format, and background music options.
-- **Audio history:** View recent generation metadata and download locally generated files.
-- **FastAPI backend:** Routes for model status, generation, voices, cloning, history, and background music.
-- **Windows setup helpers:** Setup script and launcher are included.
+| | |
+|---|---|
+| **Text-to-speech studio** | Generate audio from text with the configured Pocket TTS engine |
+| **Voice library** | Browse and search the built-in voices |
+| **Voice cloning** | Create a voice profile from reference audio, when the installed model supports cloning and access is granted |
+| **Batch generation** | Submit many text entries and download the audio as a ZIP archive |
+| **Audio options** | Speed, pitch, reverb, output format and background music, where supported |
+| **Audio history** | View recent generations and download the files |
+| **FastAPI backend** | Routes for model status, generation, voices, cloning, history and background music |
+| **Windows helpers** | A setup script and a one-click launcher |
 
 ## Quick start on Windows
 
-1. Install a supported Python release and ensure `python` is available in your terminal.
-2. Clone this repository:
+1. Install a supported Python release and make sure `python` works in your terminal.
+2. Clone the repository:
    ```powershell
    git clone https://github.com/usmanmahfooz/VoiceForge.git
    cd VoiceForge
    ```
 3. Run `Setup.bat` and follow the prompts.
-4. After setup completes, run `VoiceForge.vbs` to launch the local server and browser.
+4. When setup finishes, run `VoiceForge.vbs` to start the local server and open the browser.
 5. Open [http://127.0.0.1:7860](http://127.0.0.1:7860).
 
-The first model load may take longer because the engine may need to download model files. Confirm your Python version and the current Pocket TTS installation instructions if setup fails.
+The first model load can take longer, because the engine may need to download model files. If setup fails, check your
+Python version and the current Pocket TTS installation instructions.
 
 ## Manual setup
 
-Create a virtual environment and install dependencies:
+Create a virtual environment and install the dependencies:
 
 ```powershell
 python -m venv .venv
@@ -52,7 +64,22 @@ pip install -r requirements.txt
 python engine/server.py
 ```
 
-Then open [http://127.0.0.1:7860](http://127.0.0.1:7860). Audio effects and conversions may require FFmpeg installed and available on your PATH.
+Then open [http://127.0.0.1:7860](http://127.0.0.1:7860). Audio effects and format conversion may need FFmpeg installed
+and on your PATH.
+
+## API overview
+
+The server listens on `127.0.0.1:7860` and allows cross-origin browser requests only from that address.
+
+| Area | Endpoints |
+|---|---|
+| Status | `GET /api/health`, `GET /api/setup-status`, `GET /api/clone-status` |
+| Voices | `GET /api/voices`, `GET /api/voices/{voice_id}`, `GET /api/preview/{voice_id}`, `GET /api/languages` |
+| Generation | `POST /api/generate`, `POST /api/batch` |
+| Cloning | `POST /api/clone`, `GET /api/cloned-voices`, `DELETE /api/cloned-voices/{voice_id}` |
+| History | `GET /api/history`, `GET /api/history/{file_id}/audio`, `GET /api/history/download-all` |
+| Background music | `GET /api/bgm`, `POST /api/bgm/upload` |
+| Hugging Face access | `POST /api/set-token`, `POST /api/reset-token` (local only, for gated cloning models) |
 
 ## Project structure
 
@@ -64,12 +91,14 @@ VoiceForge/
 │   └── voice_registry.py     # Built-in and cloned voice metadata
 ├── static/
 │   ├── index.html            # Web interface entry point
-│   ├── css/style.css         # UI styles
-│   ├── js/pages/             # Studio, setup, clone, voices, batch views
+│   ├── css/                  # Interface styles
+│   ├── js/pages/             # Studio, setup, clone, voices and batch views
 │   ├── js/components/        # Navigation, audio player, voice card
-│   └── assets/               # Static images and logo
+│   └── assets/               # Logo and static images
+├── tests/                    # Voice registry tests (pytest)
 ├── data/bgm/                 # Optional local background music
 ├── requirements.txt
+├── requirements-dev.txt
 ├── preload_model.py
 ├── Setup.bat
 ├── VoiceForge.vbs
@@ -78,24 +107,32 @@ VoiceForge/
 
 ## Privacy and security
 
-- Do not commit tokens, passwords, personal voice recordings, cloned voice-state files, generated audio, local logs, or virtual environments.
-- Reference recordings should only be used with the speaker's permission.
+- Do not commit tokens, passwords, personal voice recordings, cloned voice-state files, generated audio, local logs or
+  virtual environments.
+- Use reference recordings only with the speaker's permission.
 - Review model and dependency licenses before redistribution or commercial use.
-- The default server is intended for local use. Do not expose it publicly without authentication, restricted origins, request limits, rate limiting, and deployment hardening.
-- Do not assume a local verification screen is a security boundary or real authentication.
+- The default server is for local use. Do not expose it publicly without authentication, restricted origins, request
+  limits, rate limiting and deployment hardening.
+- The local verification screen is not a security boundary or real authentication.
+
+See [SECURITY.md](SECURITY.md) for how to report a vulnerability.
 
 ## Deployment
 
-See [CLOUD_DEPLOYMENT.md](CLOUD_DEPLOYMENT.md). Static hosting can serve the frontend but cannot run the Python TTS backend by itself; a Python-capable service or container is required for full functionality.
+See [CLOUD_DEPLOYMENT.md](CLOUD_DEPLOYMENT.md). Static hosting can serve the frontend but cannot run the Python TTS
+backend; a Python-capable service or container is required for full functionality.
 
 ## Contributing
 
-Issues and pull requests are welcome. For bugs, include the operating system, Python version, relevant steps, and sanitized logs. Never include credentials, private audio, or personal data in an issue.
+Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). For bugs, include your operating system,
+Python version, the steps to reproduce and sanitized logs. Never include credentials, private audio or personal data in
+an issue.
 
 ## License
 
-No license has been added. Until a license is included by the project owner, do not assume the repository grants permission to redistribute or reuse the source.
+No license has been added yet. Until the project owner adds one, the repository does not grant permission to
+redistribute or reuse the source.
 
-## Search topics
-
-`text-to-speech` · `tts` · `voice-cloning` · `speech-synthesis` · `fastapi` · `python` · `pocket-tts` · `ai-audio` · `voice-generator` · `batch-audio`
+<div align="center">
+<sub>Built by <a href="https://github.com/usmanmahfooz">Usman Ghani</a>. If VoiceForge is useful to you, star the repository.</sub>
+</div>
