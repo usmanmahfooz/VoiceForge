@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="VoiceForge: local-first AI text-to-speech studio with voice library, voice cloning and batch audio" width="100%">
+<img src="docs/banner-3d.gif" alt="Animated 3D VoiceForge banner showing a metallic microphone, moving waveform and genuine project logo" width="100%">
 
 # VoiceForge: Local AI Text-to-Speech Studio (Pocket TTS)
 
