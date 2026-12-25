@@ -2,7 +2,7 @@
 
 <img src="docs/banner.png" alt="VoiceForge: local-first AI text-to-speech studio with voice library, voice cloning and batch audio" width="100%">
 
-# VoiceForge: AI Text-to-Speech Studio
+# VoiceForge: Local AI Text-to-Speech Studio (Pocket TTS)
 
 **Local-first speech synthesis powered by Pocket TTS. Generate speech from text, manage voices, create authorized
 voice clones, mix background music and process many lines at once, all from a browser interface.**
@@ -13,11 +13,17 @@ voice clones, mix background music and process many lines at once, all from a br
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 [![Checks](https://github.com/usmanmahfooz/VoiceForge/actions/workflows/python-checks.yml/badge.svg)](https://github.com/usmanmahfooz/VoiceForge/actions/workflows/python-checks.yml)
 
-[Features](#features) · [Quick start](#quick-start-on-windows) · [Manual setup](#manual-setup) · [API](#api-overview) · [Structure](#project-structure) · [Privacy](#privacy-and-security) · [Deployment](#deployment)
+[Studio demo](#studio-demo) · [Features](#features) · [Quick start](#quick-start-on-windows) · [Manual setup](#manual-setup) · [API](#api-overview) · [Structure](#project-structure) · [Privacy](#privacy-and-security) · [Deployment](#deployment)
 
 </div>
 
 ---
+
+## Studio demo
+
+<img src="docs/voiceforge-studio-demo.jpg" alt="VoiceForge local AI text-to-speech studio displaying a successful Pocket TTS audio generation, selected Alba voice, speed and pitch controls, and playback and download controls" width="100%">
+
+[Listen to an actual generated speech sample (MP3)](https://github.com/usmanmahfooz/VoiceForge/raw/refs/heads/main/docs/voiceforge-demo.mp3). This original demo text was synthesized with the built-in Alba voice using Pocket TTS locally on a Linux CPU, and captured after a successful generation through the web UI. It does not use a cloned voice. Voice cloning requires separate model access and consent.
 
 ## Overview
 

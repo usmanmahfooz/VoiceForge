@@ -1,5 +1,5 @@
 function initVoicesPage() {
-  const page=document.getElementById('voices-page');if(!page||page.dataset.initialized)return;page.dataset.initialized='true';
+  const page=document.getElementById('page-voices');if(!page||page.dataset.initialized)return;page.dataset.initialized='true';
   page.innerHTML=`<div class="panel"><h2>Voice Library</h2><input id="voiceSearch" type="search" placeholder="Search voices…" aria-label="Search voices"><div id="voicesGrid" class="voices-grid"></div></div>`;
   document.getElementById('voiceSearch').addEventListener('input',loadVoices);loadVoices();
 }

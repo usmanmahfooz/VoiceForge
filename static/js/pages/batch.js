@@ -1,6 +1,6 @@
 /* VoiceForge - Batch Generation Page */
 function initBatchPage() {
-  const page = document.getElementById('batch-page');
+  const page = document.getElementById('page-batch');
   if (!page || page.dataset.initialized) return;
   page.dataset.initialized = 'true';
   page.innerHTML = `

@@ -1,7 +1,9 @@
 fastapi
 uvicorn[standard]
 python-multipart
-pocket-tts
+pocket-tts==4.0.1
+# Pocket TTS 4.0.1 uses the pre-1.0 Tokenizer API.
+tokenizers==0.22.2
 soundfile
 numpy
-huggingface_hub
+huggingface_hub==1.33.0
