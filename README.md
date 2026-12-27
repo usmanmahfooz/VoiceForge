@@ -141,5 +141,5 @@ VoiceForge is released under the [MIT License](LICENSE). Pocket TTS, voice model
 their own licenses; review them before redistribution or commercial use.
 
 <div align="center">
-<sub>Built by <a href="https://github.com/usmanmahfooz">Usman Ghani</a>. If VoiceForge is useful to you, star the repository.</sub>
+<sub>Built by <a href="https://usmanmahfooz.github.io/#about">Usman Mahfooz (UsmanWithAi)</a>. If VoiceForge is useful to you, star the repository.</sub>
 </div>
